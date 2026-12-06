@@ -102,6 +102,7 @@ func requireOwner(next http.Handler) http.Handler {
 
 func (a *App) handler() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { reply(w, http.StatusOK, map[string]bool{"ok": true}) })
 	mux.HandleFunc("POST /api/auth/login", a.login)
 	mux.Handle("GET /api/auth/me", a.auth(http.HandlerFunc(a.me)))
 	mux.Handle("POST /api/auth/logout", a.auth(http.HandlerFunc(a.logout)))

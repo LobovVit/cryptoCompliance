@@ -2,4 +2,5 @@
 /cryptocompliance
 *.log
 .env
+/deploy/.env
 .DS_Store
